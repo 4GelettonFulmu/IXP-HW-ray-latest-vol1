@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Farmer and the Mountain</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FAF9F6;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        .scene {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Mountain - positioned on the right */
+        .mountain {
+            position: absolute;
+            right: -10%;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 600px solid transparent;
+            border-right: 600px solid transparent;
+            border-bottom: 1400px solid #8B7355;
+            filter: drop-shadow(-10px 0px 20px rgba(0,0,0,0.2));
+            transition: transform 0.3s ease;
+        }
+
+        .mountain:hover {
+            transform: scale(1.02);
+        }
+
+        /* Mountain peak snow */
+        .mountain::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 200px solid transparent;
+            border-right: 200px solid transparent;
+            border-bottom: 300px solid #FFFFFF;
+            filter: brightness(0.95);
+        }
+
+        /* Mountain shadow detail */
+        .mountain::after {
+            content: '';
+            position: absolute;
+            top: 200px;
+            right: -600px;
+            width: 0;
+            height: 0;
+            border-left: 600px solid transparent;
+            border-bottom: 1200px solid rgba(0,0,0,0.15);
+        }
+
+        /* Farmer - positioned on the left, much smaller */
+        .farmer {
+            position: absolute;
+            left: 15%;
+            bottom: 50px;
+            width: 40px;
+            height: 80px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .farmer:hover {
+            transform: scale(1.1);
+        }
+
+        /* Farmer's head */
+        .farmer-head {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: #FDBCB4;
+            border-radius: 50%;
+        }
+
+        /* Farmer's hat */
+        .farmer-hat {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 12px;
+            background-color: #8B4513;
+            border-radius: 50% 50% 0 0;
+        }
+
+        /* Farmer's body */
+        .farmer-body {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 35px;
+            background-color: #4A90E2;
+            border-radius: 2px;
+        }
+
+        /* Farmer's legs */
+        .farmer-leg {
+            position: absolute;
+            bottom: 0;
+            width: 7px;
+            height: 25px;
+            background-color: #654321;
+            border-radius: 2px;
+        }
+
+        .farmer-leg.left {
+            left: 8px;
+        }
+
+        .farmer-leg.right {
+            right: 8px;
+        }
+
+        /* Narrative text container */
+        .narrative {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px 40px;
+            border-radius: 10px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .narrative.show {
+            opacity: 1;
+        }
+
+        .narrative h1 {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .narrative p {
+            font-size: 1.2em;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .narrative button {
+            background-color: #4A90E2;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        .narrative button:hover {
+            background-color: #357ABD;
+        }
+
+        /* Ground */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, #8FBC8F, #556B2F);
+        }
+
+        /* Clouds */
+        .cloud {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 100px;
+            opacity: 0.7;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 100px;
+            left: 20%;
+            animation: float 30s infinite linear;
+        }
+
+        .cloud1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud1::after {
+            width: 60px;
+            height: 40px;
+            top: -15px;
+            right: 10px;
+        }
+
+        .cloud2 {
+            width: 120px;
+            height: 50px;
+            top: 200px;
+            right: 15%;
+            animation: float 40s infinite linear;
+        }
+
+        .cloud2::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 15px;
+        }
+
+        .cloud2::after {
+            width: 70px;
+            height: 50px;
+            top: -20px;
+            right: 15px;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(100vw);
+            }
+        }
+
+        /* Click indicator */
+        .click-hint {
+            position: absolute;
+            bottom: 150px;
+            left: 15%;
+            transform: translateX(-50%);
+            font-size: 1em;
+            color: #666;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <!-- Sky with clouds -->
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+
+        <!-- Mountain on the right -->
+        <div class="mountain"></div>
+
+        <!-- Farmer on the left -->
+        <div class="farmer" id="farmer">
+            <div class="farmer-hat"></div>
+            <div class="farmer-head"></div>
+            <div class="farmer-body"></div>
+            <div class="farmer-leg left"></div>
+            <div class="farmer-leg right"></div>
+        </div>
+
+        <!-- Click hint -->
+        <div class="click-hint" id="clickHint">Click the farmer →</div>
+
+        <!-- Ground -->
+        <div class="ground"></div>
+
+        <!-- Narrative text box -->
+        <div class="narrative" id="narrative">
+            <h1 id="narrativeTitle">The Farmer and the Mountain</h1>
+            <p id="narrativeText">Loading...</p>
+            <button id="narrativeButton">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        // Narrative story stages
+        const story = [
+            {
+                title: "The Farmer and the Mountain",
+                text: "Every day, a humble farmer tends to his small plot of land, gazing at the mighty mountain that towers above. The mountain has stood for millennia, unchanged and eternal.",
+                button: "Continue"
+            },
+            {
+                title: "A Question Arises",
+                text: "One day, the farmer wonders: 'What does the mountain see from so high above? Does it notice me, so small below?'",
+                button: "Next"
+            },
+            {
+                title: "The Mountain's Perspective",
+                text: "The mountain, ancient and wise, watches countless generations come and go. Each farmer, though small, plants seeds that grow into forests, shapes the land, and changes the world.",
+                button: "Continue"
+            },
+            {
+                title: "The Truth",
+                text: "The farmer realizes: though he is small compared to the mountain, his daily work has meaning. Mountains measure time in eons, but humans measure it in moments of purpose.",
+                button: "Reflect"
+            },
+            {
+                title: "The Lesson",
+                text: "Size and time are but perspectives. What matters is not how we compare to mountains, but what we do with the ground beneath our feet.",
+                button: "Begin Again"
+            }
+        ];
+
+        let currentStage = 0;
+        const narrative = document.getElementById('narrative');
+        const narrativeTitle = document.getElementById('narrativeTitle');
+        const narrativeText = document.getElementById('narrativeText');
+        const narrativeButton = document.getElementById('narrativeButton');
+        const farmer = document.getElementById('farmer');
+        const clickHint = document.getElementById('clickHint');
+
+        // Initialize
+        function updateNarrative() {
+            if (currentStage < story.length) {
+                narrativeTitle.textContent = story[currentStage].title;
+                narrativeText.textContent = story[currentStage].text;
+                narrativeButton.textContent = story[currentStage].button;
+            }
+        }
+
+        // Farmer click handler
+        farmer.addEventListener('click', function() {
+            narrative.classList.add('show');
+            clickHint.style.display = 'none';
+            updateNarrative();
+        });
+
+        // Button click handler
+        narrativeButton.addEventListener('click', function() {
+            currentStage++;
+            if (currentStage >= story.length) {
+                // Reset the story
+                currentStage = 0;
+                narrative.classList.remove('show');
+                clickHint.style.display = 'block';
+            } else {
+                updateNarrative();
+            }
+        });
+
+        // Mountain click for easter egg
+        document.querySelector('.mountain').addEventListener('click', function() {
+            if (!narrative.classList.contains('show')) {
+                narrativeTitle.textContent = "The Mountain Speaks";
+                narrativeText.textContent = "I have stood here for thousands of years, watching the seasons change. Every being, no matter how small, leaves their mark upon the world.";
+                narrativeButton.textContent = "Thank you";
+                narrative.classList.add('show');
+
+                narrativeButton.onclick = function() {
+                    narrative.classList.remove('show');
+                    narrativeButton.onclick = null;
+                    currentStage = 0;
+                };
+            }
+        });
+    </script>
+</body>
+</html>
