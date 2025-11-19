@@ -443,41 +443,249 @@
             background-color: #357ABD;
         }
 
-        /* Tunnel animation */
-        .tunnel {
+        /* Progressive cave/tunnel digging animation */
+        .cave-container {
             position: absolute;
-            right: 30%;
-            bottom: 300px;
-            width: 80px;
-            height: 80px;
-            background-color: #2F2F2F;
+            right: 10%;
+            bottom: 200px;
+            width: 500px;
+            height: 400px;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Cave opening that grows from left to right */
+        .cave-opening {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 150px;
+            background: linear-gradient(to right, #1a1a1a, #2F2F2F);
+            border-radius: 75px 75px 0 0;
+            opacity: 0;
+            transition: width 8s ease-out, opacity 1s ease;
+        }
+
+        .cave-opening.stage1 {
+            width: 100px;
+            opacity: 0.7;
+        }
+
+        .cave-opening.stage2 {
+            width: 200px;
+            opacity: 0.85;
+        }
+
+        .cave-opening.stage3 {
+            width: 350px;
+            opacity: 1;
+        }
+
+        /* Debris falling as cave forms */
+        .debris {
+            position: absolute;
+            background-color: #8B7355;
             border-radius: 50%;
             opacity: 0;
-            transform: scale(0);
-            transition: all 2s ease;
-            z-index: 5;
         }
 
-        .tunnel.active {
-            opacity: 1;
-            transform: scale(1);
+        .debris.falling {
+            animation: debrisFall 2s ease-in forwards;
         }
 
-        /* God descending animation */
-        .god {
+        @keyframes debrisFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(200px) rotate(360deg);
+            }
+        }
+
+        /* Dust clouds during digging */
+        .dust-cloud {
             position: absolute;
-            top: -200px;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(139, 115, 85, 0.4), transparent);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .dust-cloud.active {
+            animation: dustPuff 1.5s ease-out infinite;
+        }
+
+        @keyframes dustPuff {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                opacity: 0;
+                transform: scale(2);
+            }
+        }
+
+        /* Deity character - CSS drawn like farmer */
+        .deity-container {
+            position: absolute;
+            top: -300px;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 100px;
+            width: 120px;
+            height: 180px;
             opacity: 0;
-            transition: top 3s ease, opacity 2s ease;
+            transition: top 4s ease, opacity 2s ease;
             z-index: 50;
         }
 
-        .god.descending {
-            top: 30%;
+        .deity-container.descending {
+            top: 25%;
             opacity: 1;
+        }
+
+        /* Deity cloud platform */
+        .deity-cloud {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 100px;
+            animation: cloudFloat 3s ease-in-out infinite;
+        }
+
+        .deity-cloud::before {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            top: -30px;
+            left: 20px;
+        }
+
+        .deity-cloud::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 55px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            top: -25px;
+            right: 15px;
+        }
+
+        @keyframes cloudFloat {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* Deity figure */
+        .deity {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 120px;
+        }
+
+        /* Deity's head with halo */
+        .deity-head {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background-color: #FFE4B5;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .deity-halo {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 8px;
+            border: 3px solid #FFD700;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+        }
+
+        /* Deity's robes */
+        .deity-robe {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-top: 70px solid #F0E68C;
+            border-radius: 5px;
+        }
+
+        /* Deity's arms */
+        .deity-arm {
+            position: absolute;
+            width: 8px;
+            height: 40px;
+            background-color: #FFE4B5;
+            border-radius: 4px;
+            top: 45px;
+        }
+
+        .deity-arm.left {
+            left: 5px;
+            transform: rotate(-30deg);
+        }
+
+        .deity-arm.right {
+            right: 5px;
+            transform: rotate(30deg);
+        }
+
+        /* Deity glow effect */
+        .deity-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.3), transparent);
+            border-radius: 50%;
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.3;
+            }
         }
 
         /* Mountain moving animation */
@@ -575,33 +783,51 @@
             transform: translateY(100vh) rotate(25deg);
         }
 
-        /* Farmer using tool animations */
+        /* Farmer using tool animations - Enhanced and longer */
         .farmer.using-hoe {
-            animation: hoeSwing 0.8s ease-in-out 3;
+            animation: hoeSwing 1.5s ease-in-out 6;
         }
 
         .farmer.using-shovel {
-            animation: shovelDig 1s ease-in-out 3;
+            animation: shovelDig 1.5s ease-in-out 6;
         }
 
         @keyframes hoeSwing {
             0%, 100% {
-                transform: rotate(0deg);
+                transform: rotate(0deg) translateX(0);
             }
-            25% {
-                transform: rotate(-15deg) translateY(-5px);
+            15% {
+                transform: rotate(-20deg) translateY(-8px) translateX(-3px);
             }
-            75% {
-                transform: rotate(10deg) translateY(3px);
+            35% {
+                transform: rotate(12deg) translateY(5px) translateX(2px);
+            }
+            50% {
+                transform: rotate(-15deg) translateY(-5px) translateX(-2px);
+            }
+            70% {
+                transform: rotate(10deg) translateY(4px) translateX(2px);
+            }
+            85% {
+                transform: rotate(-8deg) translateY(-3px);
             }
         }
 
         @keyframes shovelDig {
             0%, 100% {
-                transform: translateY(0);
+                transform: translateY(0) rotate(0deg);
             }
-            50% {
-                transform: translateY(8px) rotate(-5deg);
+            20% {
+                transform: translateY(-5px) rotate(-3deg);
+            }
+            40% {
+                transform: translateY(12px) rotate(-8deg) translateX(2px);
+            }
+            60% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            80% {
+                transform: translateY(10px) rotate(-6deg) translateX(-2px);
             }
         }
 
@@ -810,11 +1036,26 @@
         <!-- Click hint -->
         <div class="click-hint" id="clickHint">Choose a tool →</div>
 
-        <!-- Tunnel for hoe outcome -->
-        <div class="tunnel" id="tunnel"></div>
+        <!-- Cave digging animation for hoe outcome -->
+        <div class="cave-container" id="caveContainer">
+            <div class="cave-opening" id="caveOpening"></div>
+            <div class="dust-cloud" id="dustCloud1" style="left: 50px; bottom: 80px;"></div>
+            <div class="dust-cloud" id="dustCloud2" style="left: 120px; bottom: 90px;"></div>
+            <div class="dust-cloud" id="dustCloud3" style="left: 200px; bottom: 85px;"></div>
+        </div>
 
-        <!-- God for shovel success outcome -->
-        <div class="god" id="god">✨👼✨</div>
+        <!-- Deity for shovel success outcome -->
+        <div class="deity-container" id="deityContainer">
+            <div class="deity-glow"></div>
+            <div class="deity-cloud"></div>
+            <div class="deity" id="deity">
+                <div class="deity-halo"></div>
+                <div class="deity-head"></div>
+                <div class="deity-arm left"></div>
+                <div class="deity-arm right"></div>
+                <div class="deity-robe"></div>
+            </div>
+        </div>
 
         <!-- Trees -->
         <div class="tree tree1">
@@ -902,8 +1143,12 @@
         const fadeOverlay = document.getElementById('fadeOverlay');
         const resultText = document.getElementById('resultText');
         const resultButton = document.getElementById('resultButton');
-        const tunnel = document.getElementById('tunnel');
-        const god = document.getElementById('god');
+        const caveContainer = document.getElementById('caveContainer');
+        const caveOpening = document.getElementById('caveOpening');
+        const dustCloud1 = document.getElementById('dustCloud1');
+        const dustCloud2 = document.getElementById('dustCloud2');
+        const dustCloud3 = document.getElementById('dustCloud3');
+        const deityContainer = document.getElementById('deityContainer');
         const mountain = document.getElementById('mountain');
         const scene = document.querySelector('.scene');
         const rainContainer = document.getElementById('rainContainer');
@@ -967,8 +1212,13 @@
         function resetScene() {
             fadeOverlay.classList.remove('active');
             scene.classList.remove('hide-elements');
-            tunnel.classList.remove('active');
-            god.classList.remove('descending');
+            caveOpening.classList.remove('stage1', 'stage2', 'stage3');
+            caveOpening.style.width = '0';
+            caveOpening.style.opacity = '0';
+            dustCloud1.classList.remove('active');
+            dustCloud2.classList.remove('active');
+            dustCloud3.classList.remove('active');
+            deityContainer.classList.remove('descending');
             mountain.classList.remove('moving');
             landslide.classList.remove('falling');
             farmer.classList.remove('crushed', 'using-hoe', 'using-shovel');
@@ -1009,32 +1259,54 @@
             }
         }
 
-        // Hoe click handler - Always succeeds (unless landslide)
+        // Hoe click handler - Always succeeds with progressive cave digging (unless landslide)
         hoe.addEventListener('click', function() {
             clickHint.style.display = 'none';
 
             // Farmer starts using hoe
             farmer.classList.add('using-hoe');
 
+            // Start dust clouds
+            dustCloud1.classList.add('active');
+            dustCloud2.classList.add('active');
+            dustCloud3.classList.add('active');
+
             // Check for landslide first
             checkLandslide(function() {
-                // No landslide, proceed with tunnel digging
+                // No landslide, proceed with progressive cave digging
+                // Stage 1: Start digging (after 2 seconds of farmer animation)
+                setTimeout(() => {
+                    caveOpening.classList.add('stage1');
+                }, 2000);
+
+                // Stage 2: Continue digging (after 5 seconds)
+                setTimeout(() => {
+                    caveOpening.classList.add('stage2');
+                }, 5000);
+
+                // Stage 3: Complete the cave (after 8 seconds)
+                setTimeout(() => {
+                    caveOpening.classList.add('stage3');
+                }, 8000);
+
+                // After cave is fully dug, farmer stops and fade out begins
                 setTimeout(() => {
                     farmer.classList.remove('using-hoe');
-                    tunnel.classList.add('active');
+                    dustCloud1.classList.remove('active');
+                    dustCloud2.classList.remove('active');
+                    dustCloud3.classList.remove('active');
 
-                    // After tunnel appears, start fade out
+                    // Wait a bit to admire the cave, then fade out
                     setTimeout(() => {
                         scene.classList.add('hide-elements');
 
                         // After elements fade, show result
                         setTimeout(() => {
-                            tunnel.classList.remove('active');
                             resultText.textContent = "You have dug the first tunnel in human history.";
                             fadeOverlay.classList.add('active');
                         }, 1000);
                     }, 2000);
-                }, 2400);
+                }, 10000);
             });
         });
 
@@ -1050,6 +1322,7 @@
                 // No landslide, proceed with shovel outcome
                 const random = Math.random();
 
+                // Farmer digs for 9 seconds (6 animation cycles)
                 setTimeout(() => {
                     farmer.classList.remove('using-shovel');
 
@@ -1062,25 +1335,30 @@
                                 resultText.textContent = "Failure is common; pick yourself up and keep going.";
                                 fadeOverlay.classList.add('active');
                             }, 1000);
-                        }, 500);
+                        }, 1000);
                     } else {
-                        // Success - God moves mountain (70% chance)
-                        god.classList.add('descending');
-
+                        // Success - Deity descends and moves mountain (70% chance)
                         setTimeout(() => {
-                            mountain.classList.add('moving');
+                            // Deity descends on cloud
+                            deityContainer.classList.add('descending');
 
+                            // After deity fully descends (4 seconds), move the mountain
                             setTimeout(() => {
-                                scene.classList.add('hide-elements');
+                                mountain.classList.add('moving');
 
+                                // After mountain starts moving (3 seconds), fade everything
                                 setTimeout(() => {
-                                    resultText.textContent = "Luck is also part of strength.";
-                                    fadeOverlay.classList.add('active');
-                                }, 1000);
-                            }, 2000);
-                        }, 2000);
+                                    scene.classList.add('hide-elements');
+
+                                    setTimeout(() => {
+                                        resultText.textContent = "Luck is also part of strength.";
+                                        fadeOverlay.classList.add('active');
+                                    }, 1000);
+                                }, 3000);
+                            }, 4000);
+                        }, 500);
                     }
-                }, 3000);
+                }, 9000);
             });
         });
 

@@ -10,10 +10,12 @@ An interactive narrative experience exploring perspective, scale, and meaning.
 - **Interactive tools** - Choose between a hoe or shovel, each with different outcomes
 - **Dynamic weather system** - Random rain with 30% probability (visual rain effects, dark clouds)
 - **Landslide mechanic** - 40% chance of fatal landslide during rainy weather
-- **Farmer tool animations** - Watch the farmer swing the hoe or dig with the shovel
-- **Dynamic animations** - Tunnel digging, god descending, mountain moving, landslide falling
+- **Full-length farmer animations** - Extended, detailed tool usage animations (6 cycles, 9+ seconds)
+- **Progressive cave digging** - Watch the mountain get carved out bit-by-bit from left to right
+- **Custom deity character** - CSS-drawn deity matching farmer's visual style, riding on animated clouds
+- **Cinematic animations** - Multi-stage animations lasting 12-16 seconds per outcome
 - **Multiple pathways** - Different choices and weather conditions lead to different philosophical messages
-- **Enhanced visual details** - Sun, trees, birds, rocks, grass patterns, and atmospheric effects
+- **Enhanced visual details** - Sun, trees, birds, rocks, grass patterns, dust clouds, and atmospheric effects
 - **Easter egg** - try clicking the mountain!
 
 ## How to Experience
@@ -33,21 +35,36 @@ Before using any tool, the weather is randomly determined:
 - **🌧️ Rainy** (30% probability): Dangerous conditions with landslide risk
 
 ### The Hoe
-- **Farmer Animation**: Swinging motion (3 cycles)
+- **Farmer Animation**: Extended swinging motion (6 cycles, 9 seconds)
+  - Detailed multi-phase swinging with rotation and translation
+  - Farmer actively works throughout the digging process
+- **Digging Animation**: Progressive cave formation
+  - Stage 1 (2s): Cave begins forming from the left (100px wide)
+  - Stage 2 (5s): Cave expands further (200px wide)
+  - Stage 3 (8s): Complete hollow cave carved through mountain (350px wide)
+  - Dust clouds and debris effects throughout
 - **Success Result**: Guaranteed success (if no landslide)
-  - **Animation**: A tunnel appears through the mountain
+  - **Total Animation Time**: ~12 seconds
   - **Message**: "You have dug the first tunnel in human history."
   - **Theme**: Determination and hard work lead to achievement
 
 ### The Shovel
-- **Farmer Animation**: Digging motion (3 cycles)
+- **Farmer Animation**: Extended digging motion (6 cycles, 9 seconds)
+  - Detailed plunging motion with vertical movement and rotation
+  - Farmer performs full digging routine
 - **Result 1**: 30% chance of failure
   - **Animation**: Everything fades away
   - **Message**: "Failure is common; pick yourself up and keep going."
   - **Theme**: Resilience in the face of setbacks
 
 - **Result 2**: 70% chance of divine intervention
-  - **Animation**: A god descends and moves the mountain away
+  - **Deity Animation**:
+    - Custom-drawn deity character (matching farmer's visual style)
+    - Descends from sky on animated cloud platform (4 seconds)
+    - Golden halo, flowing robes, glowing aura
+    - Cloud floats and pulses realistically
+  - **Mountain Animation**: Mountain slides away (3 seconds)
+  - **Total Animation Time**: ~16 seconds
   - **Message**: "Luck is also part of strength."
   - **Theme**: Fortune favors the bold
 
@@ -66,7 +83,9 @@ The project maintains realistic scale proportions:
 
 ## Visual Details
 
-The scene features rich environmental details:
+The scene features rich environmental details and animations:
+
+### Environmental Elements
 - **Sun**: Golden sun with radiant glow (dims during rain)
 - **Trees**: Three decorative trees with trunks and foliage
 - **Birds**: Animated birds flying across the sky
@@ -75,6 +94,15 @@ The scene features rich environmental details:
 - **Rain effects**: 100 animated raindrops during rainy weather
 - **Dark clouds**: Clouds turn dark gray during rain
 - **Weather indicator**: Shows current weather (☀️ or 🌧️)
+
+### Animation Details
+- **Progressive Cave**: Hollow cave forms in 3 stages, expanding from 100px to 350px
+- **Dust Clouds**: Multiple animated dust clouds appear during digging
+- **Deity Character**: CSS-drawn with golden halo, flowing robes, and pulsing aura
+- **Deity Cloud**: Multi-layered floating cloud platform with bobbing animation
+- **Farmer Tool Usage**: 6-cycle animations with rotation, translation, and realistic movement
+- **Landslide**: Massive falling debris with rotation animation
+- **Mountain Movement**: Smooth horizontal slide off-screen
 
 ## Technologies
 
