@@ -501,16 +501,288 @@
             opacity: 0;
             transition: opacity 1s ease;
         }
+
+        /* Rain system */
+        .rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 30;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .rain-container.active {
+            opacity: 1;
+        }
+
+        .rain-drop {
+            position: absolute;
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(to bottom, rgba(174, 194, 224, 0.1), rgba(174, 194, 224, 0.8));
+            animation: rainfall linear infinite;
+        }
+
+        @keyframes rainfall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        /* Dark clouds for rain */
+        .cloud.dark {
+            background-color: rgba(100, 100, 120, 0.7);
+            transition: background-color 1s ease;
+        }
+
+        .cloud.dark::before,
+        .cloud.dark::after {
+            background-color: rgba(100, 100, 120, 0.7);
+        }
+
+        /* Weather indicator */
+        .weather-indicator {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2em;
+            z-index: 40;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Landslide animation */
+        .landslide {
+            position: absolute;
+            right: 20%;
+            top: 20%;
+            width: 0;
+            height: 0;
+            border-left: 400px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 600px solid rgba(139, 115, 85, 0.9);
+            opacity: 0;
+            transform: translateY(-100vh) rotate(10deg);
+            transition: transform 2s ease, opacity 1s ease;
+            z-index: 60;
+        }
+
+        .landslide.falling {
+            opacity: 1;
+            transform: translateY(100vh) rotate(25deg);
+        }
+
+        /* Farmer using tool animations */
+        .farmer.using-hoe {
+            animation: hoeSwing 0.8s ease-in-out 3;
+        }
+
+        .farmer.using-shovel {
+            animation: shovelDig 1s ease-in-out 3;
+        }
+
+        @keyframes hoeSwing {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-15deg) translateY(-5px);
+            }
+            75% {
+                transform: rotate(10deg) translateY(3px);
+            }
+        }
+
+        @keyframes shovelDig {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(8px) rotate(-5deg);
+            }
+        }
+
+        /* Enhanced visual details */
+        /* Sun */
+        .sun {
+            position: absolute;
+            top: 80px;
+            right: 25%;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #FFD700, #FFA500);
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+            z-index: 1;
+            transition: opacity 1s ease;
+        }
+
+        .sun.hidden {
+            opacity: 0.3;
+        }
+
+        /* Trees */
+        .tree {
+            position: absolute;
+            bottom: 100px;
+            z-index: 3;
+        }
+
+        .tree-trunk {
+            width: 12px;
+            height: 40px;
+            background-color: #654321;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .tree-foliage {
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-bottom: 50px solid #228B22;
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .tree1 {
+            left: 8%;
+        }
+
+        .tree2 {
+            left: 25%;
+        }
+
+        .tree3 {
+            left: 35%;
+        }
+
+        /* Birds */
+        .bird {
+            position: absolute;
+            font-size: 1.5em;
+            animation: birdFly 20s linear infinite;
+            z-index: 2;
+        }
+
+        .bird1 {
+            top: 150px;
+            left: -50px;
+            animation-delay: 0s;
+        }
+
+        .bird2 {
+            top: 180px;
+            left: -50px;
+            animation-delay: 7s;
+        }
+
+        @keyframes birdFly {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(calc(100vw + 100px));
+            }
+        }
+
+        /* Grass details on ground */
+        .ground::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(46, 125, 50, 0.3) 10px,
+                rgba(46, 125, 50, 0.3) 12px
+            );
+        }
+
+        /* Rocks on ground */
+        .rock {
+            position: absolute;
+            bottom: 100px;
+            width: 20px;
+            height: 15px;
+            background-color: #696969;
+            border-radius: 50% 50% 40% 40%;
+            z-index: 3;
+        }
+
+        .rock1 {
+            left: 40%;
+            width: 25px;
+            height: 18px;
+        }
+
+        .rock2 {
+            left: 55%;
+            width: 18px;
+            height: 12px;
+        }
+
+        .rock3 {
+            left: 70%;
+            width: 22px;
+            height: 16px;
+        }
+
+        /* Farmer crushed state */
+        .farmer.crushed {
+            animation: crushed 1s ease forwards;
+        }
+
+        @keyframes crushed {
+            to {
+                transform: scale(0.1);
+                opacity: 0;
+            }
+        }
+
+        /* Tool in hand animation */
+        .tool-in-hand {
+            position: absolute;
+            right: -30px;
+            top: 30px;
+            transform: rotate(-45deg);
+            transition: transform 0.3s ease;
+        }
     </style>
 </head>
 <body>
     <div class="scene">
+        <!-- Weather indicator -->
+        <div class="weather-indicator" id="weatherIndicator">☀️</div>
+
+        <!-- Sun -->
+        <div class="sun" id="sun"></div>
+
+        <!-- Birds -->
+        <div class="bird bird1">🕊️</div>
+        <div class="bird bird2">🕊️</div>
+
         <!-- Sky with clouds -->
-        <div class="cloud cloud1"></div>
-        <div class="cloud cloud2"></div>
+        <div class="cloud cloud1" id="cloud1"></div>
+        <div class="cloud cloud2" id="cloud2"></div>
 
         <!-- Mountain on the right -->
-        <div class="mountain"></div>
+        <div class="mountain" id="mountain"></div>
+
+        <!-- Landslide -->
+        <div class="landslide" id="landslide"></div>
 
         <!-- Farmer on the left -->
         <div class="farmer" id="farmer">
@@ -544,6 +816,25 @@
         <!-- God for shovel success outcome -->
         <div class="god" id="god">✨👼✨</div>
 
+        <!-- Trees -->
+        <div class="tree tree1">
+            <div class="tree-foliage"></div>
+            <div class="tree-trunk"></div>
+        </div>
+        <div class="tree tree2">
+            <div class="tree-foliage"></div>
+            <div class="tree-trunk"></div>
+        </div>
+        <div class="tree tree3">
+            <div class="tree-foliage"></div>
+            <div class="tree-trunk"></div>
+        </div>
+
+        <!-- Rocks -->
+        <div class="rock rock1"></div>
+        <div class="rock rock2"></div>
+        <div class="rock rock3"></div>
+
         <!-- Ground -->
         <div class="ground"></div>
 
@@ -554,6 +845,9 @@
             <button id="narrativeButton">Continue</button>
         </div>
     </div>
+
+    <!-- Rain container -->
+    <div class="rain-container" id="rainContainer"></div>
 
     <!-- Fade overlay for outcomes -->
     <div class="fade-overlay" id="fadeOverlay">
@@ -594,6 +888,8 @@
         ];
 
         let currentStage = 0;
+        let isRaining = false;
+
         const narrative = document.getElementById('narrative');
         const narrativeTitle = document.getElementById('narrativeTitle');
         const narrativeText = document.getElementById('narrativeText');
@@ -608,8 +904,14 @@
         const resultButton = document.getElementById('resultButton');
         const tunnel = document.getElementById('tunnel');
         const god = document.getElementById('god');
-        const mountain = document.querySelector('.mountain');
+        const mountain = document.getElementById('mountain');
         const scene = document.querySelector('.scene');
+        const rainContainer = document.getElementById('rainContainer');
+        const weatherIndicator = document.getElementById('weatherIndicator');
+        const sun = document.getElementById('sun');
+        const cloud1 = document.getElementById('cloud1');
+        const cloud2 = document.getElementById('cloud2');
+        const landslide = document.getElementById('landslide');
 
         // Initialize
         function updateNarrative() {
@@ -620,6 +922,47 @@
             }
         }
 
+        // Weather system
+        function createRain() {
+            rainContainer.innerHTML = '';
+            for (let i = 0; i < 100; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'rain-drop';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDuration = (Math.random() * 0.5 + 0.5) + 's';
+                drop.style.animationDelay = Math.random() * 2 + 's';
+                rainContainer.appendChild(drop);
+            }
+        }
+
+        function startRain() {
+            isRaining = true;
+            createRain();
+            rainContainer.classList.add('active');
+            weatherIndicator.textContent = '🌧️';
+            sun.classList.add('hidden');
+            cloud1.classList.add('dark');
+            cloud2.classList.add('dark');
+        }
+
+        function stopRain() {
+            isRaining = false;
+            rainContainer.classList.remove('active');
+            weatherIndicator.textContent = '☀️';
+            sun.classList.remove('hidden');
+            cloud1.classList.remove('dark');
+            cloud2.classList.remove('dark');
+        }
+
+        function randomizeWeather() {
+            // 30% chance of rain
+            if (Math.random() < 0.3) {
+                startRain();
+            } else {
+                stopRain();
+            }
+        }
+
         // Reset function
         function resetScene() {
             fadeOverlay.classList.remove('active');
@@ -627,66 +970,118 @@
             tunnel.classList.remove('active');
             god.classList.remove('descending');
             mountain.classList.remove('moving');
+            landslide.classList.remove('falling');
+            farmer.classList.remove('crushed', 'using-hoe', 'using-shovel');
 
             // Reset mountain position
             mountain.style.animation = 'none';
             setTimeout(() => {
                 mountain.style.animation = '';
             }, 10);
+
+            // Randomize weather for next round
+            randomizeWeather();
         }
 
-        // Hoe click handler - Always succeeds
+        // Check for landslide (40% chance during rain)
+        function checkLandslide(callback) {
+            if (isRaining && Math.random() < 0.4) {
+                // Landslide occurs!
+                setTimeout(() => {
+                    landslide.classList.add('falling');
+
+                    setTimeout(() => {
+                        farmer.classList.add('crushed');
+
+                        setTimeout(() => {
+                            scene.classList.add('hide-elements');
+
+                            setTimeout(() => {
+                                resultText.textContent = "Man proposes, God disposes.";
+                                fadeOverlay.classList.add('active');
+                            }, 1000);
+                        }, 1000);
+                    }, 1500);
+                }, 500);
+            } else {
+                // No landslide, proceed with normal outcome
+                callback();
+            }
+        }
+
+        // Hoe click handler - Always succeeds (unless landslide)
         hoe.addEventListener('click', function() {
             clickHint.style.display = 'none';
 
-            // Show tunnel appearing
-            tunnel.classList.add('active');
+            // Farmer starts using hoe
+            farmer.classList.add('using-hoe');
 
-            // After 2 seconds, start fade out
-            setTimeout(() => {
-                scene.classList.add('hide-elements');
-
-                // After elements fade, show result
+            // Check for landslide first
+            checkLandslide(function() {
+                // No landslide, proceed with tunnel digging
                 setTimeout(() => {
-                    tunnel.classList.remove('active');
-                    resultText.textContent = "You have dug the first tunnel in human history.";
-                    fadeOverlay.classList.add('active');
-                }, 1000);
-            }, 2000);
-        });
+                    farmer.classList.remove('using-hoe');
+                    tunnel.classList.add('active');
 
-        // Shovel click handler - 50% success, 50% failure
-        shovel.addEventListener('click', function() {
-            clickHint.style.display = 'none';
-            const random = Math.random();
-
-            if (random < 0.5) {
-                // Failure outcome
-                setTimeout(() => {
-                    scene.classList.add('hide-elements');
-
-                    setTimeout(() => {
-                        resultText.textContent = "Failure is common; pick yourself up and keep going.";
-                        fadeOverlay.classList.add('active');
-                    }, 1000);
-                }, 1000);
-            } else {
-                // Success - God moves mountain
-                god.classList.add('descending');
-
-                setTimeout(() => {
-                    mountain.classList.add('moving');
-
+                    // After tunnel appears, start fade out
                     setTimeout(() => {
                         scene.classList.add('hide-elements');
 
+                        // After elements fade, show result
                         setTimeout(() => {
-                            resultText.textContent = "Luck is also part of strength.";
+                            tunnel.classList.remove('active');
+                            resultText.textContent = "You have dug the first tunnel in human history.";
                             fadeOverlay.classList.add('active');
                         }, 1000);
                     }, 2000);
-                }, 2000);
-            }
+                }, 2400);
+            });
+        });
+
+        // Shovel click handler - 70% success, 30% failure
+        shovel.addEventListener('click', function() {
+            clickHint.style.display = 'none';
+
+            // Farmer starts using shovel
+            farmer.classList.add('using-shovel');
+
+            // Check for landslide first
+            checkLandslide(function() {
+                // No landslide, proceed with shovel outcome
+                const random = Math.random();
+
+                setTimeout(() => {
+                    farmer.classList.remove('using-shovel');
+
+                    if (random < 0.3) {
+                        // Failure outcome (30% chance)
+                        setTimeout(() => {
+                            scene.classList.add('hide-elements');
+
+                            setTimeout(() => {
+                                resultText.textContent = "Failure is common; pick yourself up and keep going.";
+                                fadeOverlay.classList.add('active');
+                            }, 1000);
+                        }, 500);
+                    } else {
+                        // Success - God moves mountain (70% chance)
+                        god.classList.add('descending');
+
+                        setTimeout(() => {
+                            mountain.classList.add('moving');
+
+                            setTimeout(() => {
+                                scene.classList.add('hide-elements');
+
+                                setTimeout(() => {
+                                    resultText.textContent = "Luck is also part of strength.";
+                                    fadeOverlay.classList.add('active');
+                                }, 1000);
+                            }, 2000);
+                        }, 2000);
+                    }
+                }, 3000);
+            });
         });
 
         // Result button - Try again
@@ -738,6 +1133,9 @@
                 };
             }
         });
+
+        // Initialize weather on page load
+        randomizeWeather();
     </script>
 </body>
 </html>
