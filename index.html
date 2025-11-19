@@ -287,6 +287,220 @@
                 opacity: 1;
             }
         }
+
+        /* Tools - Hoe and Shovel */
+        .tools-container {
+            position: absolute;
+            left: calc(15% + 60px);
+            bottom: 60px;
+            display: flex;
+            gap: 30px;
+            z-index: 10;
+        }
+
+        .tool {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .tool:hover {
+            transform: scale(1.15) translateY(-5px);
+        }
+
+        .tool-label {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9em;
+            color: #333;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tool:hover .tool-label {
+            opacity: 1;
+        }
+
+        /* Hoe */
+        .hoe {
+            width: 50px;
+            height: 60px;
+            position: relative;
+        }
+
+        .hoe-handle {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 50px;
+            background-color: #8B4513;
+            border-radius: 2px;
+        }
+
+        .hoe-blade {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) rotate(-30deg);
+            width: 30px;
+            height: 8px;
+            background-color: #708090;
+            border-radius: 2px;
+        }
+
+        /* Shovel */
+        .shovel {
+            width: 50px;
+            height: 60px;
+            position: relative;
+        }
+
+        .shovel-handle {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 50px;
+            background-color: #8B4513;
+            border-radius: 2px;
+        }
+
+        .shovel-blade {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 25px;
+            background-color: #708090;
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* Fade out overlay */
+        .fade-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #FAF9F6;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 2s ease;
+        }
+
+        .fade-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .result-text {
+            font-size: 2.5em;
+            color: #333;
+            text-align: center;
+            padding: 40px;
+            max-width: 800px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease 1s, transform 1s ease 1s;
+        }
+
+        .fade-overlay.active .result-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .result-button {
+            background-color: #4A90E2;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-family: 'Georgia', serif;
+            margin-top: 30px;
+            opacity: 0;
+            transition: opacity 1s ease 2s, background-color 0.3s ease;
+        }
+
+        .fade-overlay.active .result-button {
+            opacity: 1;
+        }
+
+        .result-button:hover {
+            background-color: #357ABD;
+        }
+
+        /* Tunnel animation */
+        .tunnel {
+            position: absolute;
+            right: 30%;
+            bottom: 300px;
+            width: 80px;
+            height: 80px;
+            background-color: #2F2F2F;
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 2s ease;
+            z-index: 5;
+        }
+
+        .tunnel.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* God descending animation */
+        .god {
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 100px;
+            opacity: 0;
+            transition: top 3s ease, opacity 2s ease;
+            z-index: 50;
+        }
+
+        .god.descending {
+            top: 30%;
+            opacity: 1;
+        }
+
+        /* Mountain moving animation */
+        .mountain.moving {
+            animation: moveAway 3s ease forwards;
+        }
+
+        @keyframes moveAway {
+            to {
+                transform: translateX(200vw);
+                opacity: 0;
+            }
+        }
+
+        /* Hide elements during outcome */
+        .scene.hide-elements .cloud,
+        .scene.hide-elements .farmer,
+        .scene.hide-elements .tools-container,
+        .scene.hide-elements .ground,
+        .scene.hide-elements .click-hint {
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
     </style>
 </head>
 <body>
@@ -307,8 +521,28 @@
             <div class="farmer-leg right"></div>
         </div>
 
+        <!-- Tools - Hoe and Shovel -->
+        <div class="tools-container" id="toolsContainer">
+            <div class="tool hoe" id="hoe">
+                <div class="tool-label">Hoe</div>
+                <div class="hoe-handle"></div>
+                <div class="hoe-blade"></div>
+            </div>
+            <div class="tool shovel" id="shovel">
+                <div class="tool-label">Shovel</div>
+                <div class="shovel-handle"></div>
+                <div class="shovel-blade"></div>
+            </div>
+        </div>
+
         <!-- Click hint -->
-        <div class="click-hint" id="clickHint">Click the farmer →</div>
+        <div class="click-hint" id="clickHint">Choose a tool →</div>
+
+        <!-- Tunnel for hoe outcome -->
+        <div class="tunnel" id="tunnel"></div>
+
+        <!-- God for shovel success outcome -->
+        <div class="god" id="god">✨👼✨</div>
 
         <!-- Ground -->
         <div class="ground"></div>
@@ -318,6 +552,14 @@
             <h1 id="narrativeTitle">The Farmer and the Mountain</h1>
             <p id="narrativeText">Loading...</p>
             <button id="narrativeButton">Continue</button>
+        </div>
+    </div>
+
+    <!-- Fade overlay for outcomes -->
+    <div class="fade-overlay" id="fadeOverlay">
+        <div style="text-align: center;">
+            <div class="result-text" id="resultText"></div>
+            <button class="result-button" id="resultButton">Try Again</button>
         </div>
     </div>
 
@@ -358,6 +600,16 @@
         const narrativeButton = document.getElementById('narrativeButton');
         const farmer = document.getElementById('farmer');
         const clickHint = document.getElementById('clickHint');
+        const hoe = document.getElementById('hoe');
+        const shovel = document.getElementById('shovel');
+        const toolsContainer = document.getElementById('toolsContainer');
+        const fadeOverlay = document.getElementById('fadeOverlay');
+        const resultText = document.getElementById('resultText');
+        const resultButton = document.getElementById('resultButton');
+        const tunnel = document.getElementById('tunnel');
+        const god = document.getElementById('god');
+        const mountain = document.querySelector('.mountain');
+        const scene = document.querySelector('.scene');
 
         // Initialize
         function updateNarrative() {
@@ -368,10 +620,86 @@
             }
         }
 
-        // Farmer click handler
+        // Reset function
+        function resetScene() {
+            fadeOverlay.classList.remove('active');
+            scene.classList.remove('hide-elements');
+            tunnel.classList.remove('active');
+            god.classList.remove('descending');
+            mountain.classList.remove('moving');
+
+            // Reset mountain position
+            mountain.style.animation = 'none';
+            setTimeout(() => {
+                mountain.style.animation = '';
+            }, 10);
+        }
+
+        // Hoe click handler - Always succeeds
+        hoe.addEventListener('click', function() {
+            clickHint.style.display = 'none';
+
+            // Show tunnel appearing
+            tunnel.classList.add('active');
+
+            // After 2 seconds, start fade out
+            setTimeout(() => {
+                scene.classList.add('hide-elements');
+
+                // After elements fade, show result
+                setTimeout(() => {
+                    tunnel.classList.remove('active');
+                    resultText.textContent = "You have dug the first tunnel in human history.";
+                    fadeOverlay.classList.add('active');
+                }, 1000);
+            }, 2000);
+        });
+
+        // Shovel click handler - 50% success, 50% failure
+        shovel.addEventListener('click', function() {
+            clickHint.style.display = 'none';
+            const random = Math.random();
+
+            if (random < 0.5) {
+                // Failure outcome
+                setTimeout(() => {
+                    scene.classList.add('hide-elements');
+
+                    setTimeout(() => {
+                        resultText.textContent = "Failure is common; pick yourself up and keep going.";
+                        fadeOverlay.classList.add('active');
+                    }, 1000);
+                }, 1000);
+            } else {
+                // Success - God moves mountain
+                god.classList.add('descending');
+
+                setTimeout(() => {
+                    mountain.classList.add('moving');
+
+                    setTimeout(() => {
+                        scene.classList.add('hide-elements');
+
+                        setTimeout(() => {
+                            resultText.textContent = "Luck is also part of strength.";
+                            fadeOverlay.classList.add('active');
+                        }, 1000);
+                    }, 2000);
+                }, 2000);
+            }
+        });
+
+        // Result button - Try again
+        resultButton.addEventListener('click', function() {
+            resetScene();
+            clickHint.style.display = 'block';
+        });
+
+        // Farmer click handler - Original narrative
         farmer.addEventListener('click', function() {
             narrative.classList.add('show');
             clickHint.style.display = 'none';
+            toolsContainer.style.display = 'none';
             updateNarrative();
         });
 
@@ -383,23 +711,30 @@
                 currentStage = 0;
                 narrative.classList.remove('show');
                 clickHint.style.display = 'block';
+                clickHint.textContent = 'Choose a tool →';
+                toolsContainer.style.display = 'flex';
             } else {
                 updateNarrative();
             }
         });
 
         // Mountain click for easter egg
-        document.querySelector('.mountain').addEventListener('click', function() {
-            if (!narrative.classList.contains('show')) {
+        mountain.addEventListener('click', function() {
+            if (!narrative.classList.contains('show') && !fadeOverlay.classList.contains('active')) {
                 narrativeTitle.textContent = "The Mountain Speaks";
                 narrativeText.textContent = "I have stood here for thousands of years, watching the seasons change. Every being, no matter how small, leaves their mark upon the world.";
                 narrativeButton.textContent = "Thank you";
                 narrative.classList.add('show');
+                clickHint.style.display = 'none';
+                toolsContainer.style.display = 'none';
 
                 narrativeButton.onclick = function() {
                     narrative.classList.remove('show');
                     narrativeButton.onclick = null;
                     currentStage = 0;
+                    clickHint.style.display = 'block';
+                    clickHint.textContent = 'Choose a tool →';
+                    toolsContainer.style.display = 'flex';
                 };
             }
         });
